@@ -78,7 +78,7 @@ Create a new class for your node in `./src/graph/nodes`. Use the code below as a
     - The `execute` method contains the core logic of the node.
     - Use `input_data` to handle inputs from previous nodes.
     - The method should return the node's output value.
-    - Use `self.data['...'] = '...'` to add info for the model. Can be used to add the result of a real-time query for example.
+    - Use `self.data['...'] = '...'` to add info for the model during the "personality" step. Can be used to add the result of a real-time query for example. Can also be useful for attaching data for Rabbit queues.
 
 4. **Implement `validate_inputs` Method**:
     - This method validates the inputs required for the node's operation.
