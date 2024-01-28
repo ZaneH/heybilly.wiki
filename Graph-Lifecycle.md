@@ -1,4 +1,4 @@
-## Graph Execution Overview
+## Execution Overview
 
 Every incoming request triggers a streamlined and intuitive process, designed for efficiency and adaptability. Here's a simplified overview of the steps involved:
 
@@ -20,7 +20,7 @@ Every incoming request triggers a streamlined and intuitive process, designed fo
 
 This flow ensures a dynamic, robust, and intelligent handling of requests, with the flexibility to adapt and respond effectively in real-time with minimal API requests.
 
-## Graph Execution Diagram
+## Execution Diagram
 
 ```mermaid
 graph TD
