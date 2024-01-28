@@ -56,6 +56,8 @@ Fine-tuning examples help the AI understand how to use the new node. Add your fi
 
 Unfortunately, for now, you'll need to craft your first few examples from scratch. But you can ask ChatGPT to create more examples. Omit the system prompt for faster results. Aim for *at least* 7 high quality examples to train the model thoroughly.
 
+This step is optional, but recommended.
+
 ## Example
 
 ```json
