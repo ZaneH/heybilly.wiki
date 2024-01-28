@@ -22,7 +22,7 @@ This flow ensures a dynamic, robust, and intelligent handling of requests, with 
 
 ## Execution Diagram
 
-- **Green**: Represents an API call.
+- **Green**: Represents an OpenAI API call.
 
 ```mermaid
 %%{
