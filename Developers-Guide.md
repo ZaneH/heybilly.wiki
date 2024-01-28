@@ -61,6 +61,7 @@ Create a new class for your node in `./src/graph/nodes`. Use the code below as a
 5. **`create_queue` Attribute** (Optional):
     - If your node interacts with external systems (like a Discord bot), set `create_queue` to `True`.
     - A RabbitMQ queue matching your node type will be created for external consumers that you may create.
+    - Nodes that are handled internally don't usually need a queue.
 
 ## Step 3: Registering the Node in the Node Map
 
