@@ -1,6 +1,6 @@
 # Developer Guide for Integrating New Nodes
 
-Welcome to the development guide for integrating new nodes into the system. This document provides a step-by-step process for developers to add new functionalities, ensuring a smooth integration with the existing infrastructure.
+Welcome to the development guide for integrating new nodes into the system. This document provides a step-by-step process for developers to add new functionalities, ensuring a smooth integration with the existing infrastructure. If you aren't yet familiar, check out the [Graph Lifecycle](https://github.com/ZaneH/heybilly-v2/wiki/Graph-Lifecycle#execution-diagram) for a high-level overview of the system.
 
 **⭐️ The first step** is to think about what you'll call it. The convention is `service.action` for example `twitter.post` or `volume.set` so think about what your node interacts with and what it does. Simple nodes are easier for the model to work with, it also allows more flexibility.
 
