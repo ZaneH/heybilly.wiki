@@ -13,4 +13,4 @@ Welcome to **HeyBilly v2**, the highly modular and dynamic voice assistant for D
 
 ### Adding New Integrations (For Developers)
 
-HeyBilly v2's modular design makes it easy to add new integrations. Check the [Developer's Guide](LINK_TO_DEVELOPER_GUIDE) for detailed instructions on how to extend HeyBilly v2's capabilities.
+HeyBilly v2's modular design makes it easy to add new integrations. Check the [Developer's Guide](https://github.com/ZaneH/heybilly-v2/wiki/Developers-Guide) for detailed instructions on how to extend HeyBilly v2's capabilities.
