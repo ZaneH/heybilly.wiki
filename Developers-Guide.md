@@ -85,6 +85,7 @@ Create a new class for your node in `./src/graph/nodes`. Use the code below as a
 4. **Implement `validate_inputs` Method**:
     - This method validates the inputs required for the node's operation.
     - Return `True` if the validation passes, otherwise `False`.
+    - Not used currently.
 
 5. **`create_queue` Attribute** (Optional):
     - If your node interacts with external systems (like a Discord bot), set `create_queue` to `True`.
