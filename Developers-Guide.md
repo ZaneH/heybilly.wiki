@@ -6,15 +6,41 @@ Welcome to the development guide for integrating new nodes into the system. This
 
 ## Overview
 
-Integrating a new node involves three primary steps:
+## Integrating a New Node
 
-1. Adding fine-tuning examples.
-2. Creating a new node class.
-3. Registering the node in the node map.
+Integrating a new node into the system involves the following primary steps:
+
+1. Documenting the Node in the System Prompt
+2. Adding Fine-Tuning Examples
+3. Creating a New Node Class
+4. Registering the Node in the Node Map
 
 Follow the detailed steps below to successfully integrate your new node.
 
-## Step 1: Adding Fine-Tuning Examples
+## Step 1: Documenting the Node in the System Prompt
+
+To help the AI understand the purpose and usage of your new node, you need to document it in the `SYSTEM_PROMPT` variable located in `./src/graph/builder.py`.
+
+1. **Document Your Node**: Add a concise and clear description of your node's functionality, inputs, and outputs. Use the existing nodes as a reference for the documentation format.
+
+Example documentation for a new node:
+
+```python
+SYSTEM_PROMPT = """
+...
+- youtube.search {query: String, shuffle: Boolean}: [Input: String, Boolean; Outputs: Array] Searches YouTube, outputs video list.
+- youtube.play {video_id: String}: [Input: String] Plays YouTube video.
+- sfx.play {video_id: String}: [Input: String] Plays sound effect for 5s.
+- output.tts {text: String}: [Input: String] Play text to speech using "text".
+- volume.set {value: String}: [Input: String] Set/increase/decrease the volume. Only: values 0 thru 10, "+", or "-".
+- your.node {param1: Type, param2: Type}: [Input: Type, Type; Outputs: Type] Description of what your new node does.
+...
+"""
+```
+
+2. **Be Precise**: Ensure the documentation accurately describes the functionality and the input/output data types.
+
+## Step 2: Adding Fine-Tuning Examples
 
 Fine-tuning examples help the AI understand how to use the new node. Add your fine-tuning examples to `./fine_tune_data/builder.openai.jsonl`.
 
@@ -40,7 +66,7 @@ Unfortunately, for now, you'll need to craft your first few examples from scratc
 
 3. **Review**: Double-check your examples for correctness and clarity.
 
-## Step 2: Creating a New Node Class
+## Step 3: Creating a New Node Class
 
 Create a new class for your node in `./src/graph/nodes`. Use the code below as a starting point.
 
@@ -63,7 +89,7 @@ Create a new class for your node in `./src/graph/nodes`. Use the code below as a
     - A RabbitMQ queue matching your node type will be created for external consumers that you may create.
     - Nodes that are handled internally don't usually need a queue.
 
-## Step 3: Registering the Node in the Node Map
+## Step 4: Registering the Node in the Node Map
 
 Register your node in the node map located at `./src/graph/builder`.
 
@@ -82,10 +108,10 @@ NODE_MAP = {
 }
 ```
 
-## Tips for a Smooth Integration
+## Further Tips
 
-1. **Testing**: Thoroughly test your node in isolation and as part of the graph.
-2. **Documentation**: Document any external dependencies or environment requirements.
-3. **Error Handling**: Implement robust error handling within your node.
+1. **Let it raise!**: Don't stress about error handling, the code will retry automatically 3 times before failing.
+2. **Check storage**: There's a [RabbitMQ queue on localhost](http://localhost:15672/#/queues) containing the model in/out.
+3. **Tip pending**: I'll have to come back to this one.
 
 By following these steps, you can seamlessly integrate new nodes into the system, enhancing its capabilities and maintaining its robustness.
