@@ -22,20 +22,43 @@ This flow ensures a dynamic, robust, and intelligent handling of requests, with 
 
 ## Execution Diagram
 
+- **Green**: Represents an API call.
+
 ```mermaid
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#4F5D75', // Dark Slate Gray
+      'primaryTextColor': '#F0F0F0', // Off White
+      'primaryBorderColor': '#333C57', // Darker Slate Gray
+      'lineColor': '#1F2833', // Dark Blue Gray
+      'secondaryColor': '#EDF5E1', // Light Greenish
+      'tertiaryColor': '#45A29E', // Soft Teal
+      'fontSize': '16px',
+      'textColor': '#333333', // Dark Text
+      'edgeLabelBackground':'#F0F0F0', // Off White
+      'tertiaryTextColor': '#F0F0F0' // Off White
+    }
+  }
+}%%
+
 graph TD
+    style A fill:#2c4c3b,stroke:#333,stroke-width:2px
     A["Create workflow graph with GraphBuilder"] -->|Pass workflow| B("GraphProcessor")
     B -- Run --> C{"GraphValidator"}
     C -->|Validation Fails| A
     C -->|Validation Passes| D["root_node.process()"]
     D --> E["output_nodes.execute()"]
-    E --> F{has_stale_text?}
-    F -->|Yes| G["graph_processor.add_personality()"]
-    G -.->|Graph Updated| E
-    F -->|No| E
-    E --> H{More Output Nodes?}
+    E --> J["Execute node"]
+    J -->|Node Execution Fails| K["Retry up to 3 times"]
+    K -->|Retries Exhausted| G["graph_processor.add_personality()"]
+    J -->|Node Execution Succeeds| G["graph_processor.add_personality()"]
+    style G fill:#2c4c3b,stroke:#333,stroke-width:2px
+    G --> F{has_stale_text?}
+    F -->|Yes| L["Update graph and continue execution"]
+    L --> H
+    F -->|No| H{More Output Nodes?}
     H -->|Yes| E
     H -->|No| I["Workflow is finished"]
-    E -->|Node Execution Fails| J["Retry up to 3 times"]
-    J -.->|Retries Exhausted| E
 ```
