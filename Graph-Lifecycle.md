@@ -54,8 +54,8 @@ graph TD
     J -->|Node Execution Fails| K["Retry up to 3 times"]
     K -->|Retries Exhausted| G["graph_processor.add_personality()"]
     J -->|Node Execution Succeeds| G["graph_processor.add_personality()"]
-    style G fill:#2c4c3b,stroke:#333,stroke-width:2px
     G --> F{has_stale_text?}
+    style L fill:#2c4c3b,stroke:#333,stroke-width:2px
     F -->|Yes| L["Update graph and continue execution"]
     L --> H
     F -->|No| H{More Output Nodes?}
