@@ -20,6 +20,8 @@ Every incoming request triggers a streamlined and intuitive process, designed fo
 
 This flow ensures a dynamic, robust, and intelligent handling of requests, with the flexibility to adapt and respond effectively in real-time with minimal API requests.
 
+## Graph Execution Diagram
+
 ```mermaid
 graph TD
     A["Create workflow graph with GraphBuilder"] -->|Pass workflow| B("GraphProcessor")
