@@ -91,15 +91,16 @@ Create a new class for your node in `./src/graph/nodes`. Use the code below as a
 
 ## Step 4: Registering the Node in the Node Map
 
-Register your node in the node map located at `./src/graph/builder`.
+Register your node in the node map located at `./src/graph/node_map.py`.
 
-1. **Import Your Node**: At the top of `builder`, import your node class.
+1. **Import Your Node**: At the top of `node_map.py`, import your node class.
 
 ```python
 from src.graph.nodes.your_own import YourOwnNode
 ```
 
 2. **Add to Node Map**:
+
 - Add an entry to the node map associating your node type with your node class.
 ```python
 NODE_MAP = {
