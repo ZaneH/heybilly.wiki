@@ -28,13 +28,14 @@ graph TD
     B -- Run --> C{"GraphValidator"}
     C -->|Validation Fails| A
     C -->|Validation Passes| D["root_node.process()"]
-    D -->|Process Output Nodes| E["output_nodes.execute()"]
-    E -->|Node Execution Fails| F["Retry up to 3 times"]
-    F -->|Retries Exhausted| E
-    E -->|Node Execution Succeeds| G["Check for next output node"]
-    E -->|Check Personality| H["graph_processor.add_personality()"]
-    H -->|has_stale_text=True| I["Update Graph"]
-    H -->|has_stale_text=False| E
-    I -->|Graph Updated| E
-    G -->|No More Output Nodes| J["Workflow is finished"]
+    D --> E["output_nodes.execute()"]
+    E --> F{has_stale_text?}
+    F -->|Yes| G["graph_processor.add_personality()"]
+    G -.->|Graph Updated| E
+    F -->|No| E
+    E --> H{More Output Nodes?}
+    H -->|Yes| E
+    H -->|No| I["Workflow is finished"]
+    E -->|Node Execution Fails| J["Retry up to 3 times"]
+    J -.->|Retries Exhausted| E
 ```
