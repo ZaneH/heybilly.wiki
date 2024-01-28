@@ -52,12 +52,11 @@ Create a new class for your node in `./src/graph/nodes`. Use the code below as a
     - The `execute` method contains the core logic of the node.
     - Use `input_data` to handle inputs from previous nodes.
     - The method should return the node's output value.
-    - Use `self.data['...'] = '...'` to add info for the model
+    - Use `self.data['...'] = '...'` to add info for the model. Can be used to add the result of a real-time query for example.
 
 4. **Implement `validate_inputs` Method**:
     - This method validates the inputs required for the node's operation.
     - Return `True` if the validation passes, otherwise `False`.
-    - TODO: Use this function to block execution in certain cases
 
 5. **`create_queue` Attribute** (Optional):
     - If your node interacts with external systems (like a Discord bot), set `create_queue` to `True`.
