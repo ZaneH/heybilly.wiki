@@ -33,8 +33,8 @@ SYSTEM_PROMPT = """
 - youtube.search {query: String, shuffle: Boolean}: [Input: String, Boolean; Outputs: Array] Searches YouTube, outputs video list.
 - youtube.play {video_id: String}: [Input: String] Plays YouTube video.
 - sfx.play {video_id: String}: [Input: String] Plays sound effect for 5s.
-- output.tts {text: String}: [Input: String] Play text to speech using "text".
-- volume.set {value: String}: [Input: String] Set/increase/decrease the volume. Only: values 0 thru 10, "+", or "-".
+- output.tts {text: String}: [Input: String] Play text to speech using ‘text’.
+- volume.set {value: String}: [Input: String] Set/increase/decrease the volume. Only: values 0 thru 10, ‘+’, or ‘-‘.
 - your.node {param1: Type, param2: Type}: [Input: Type, Type; Outputs: Type] Description of what your new node does.
 ...
 """
@@ -63,7 +63,7 @@ This step is optional, but recommended.
 ## Example
 
 ```json
-{"messages":[{"role":"system","content":"SYSTEM_PROMPT"},{"role":"user","content":"Billy, please increase the volume."},{"role":"assistant","content":"{\"nodes\": {\"1\": {\"type\": \"input.voice\",\"text\": \"Billy, please increase the volume.\",\"outputs\": [\"2\"]},\"2\": {\"type\": \"volume.set\",\"value\": \"+1\",\"outputs\": [\"3\"]},\"3\": {\"type\": \"done\"}}}"}]}
+{"messages":[{"role":"system","content":"SYSTEM_PROMPT"},{"role":"user","content":"Billy, please increase the volume."},{"role":"assistant","content":"{\"nodes\": {\"1\": {\"type\": \"input.voice\",\"text\": \"Billy, please increase the volume.\",\"outputs\": [\"2\"]},\"2\": {\"type\": \"volume.set\",\"value\": \"+\",\"outputs\": [\"3\"]},\"3\": {\"type\": \"done\"}}}"}]}
 ```
 
 2. **Be Descriptive**: Ensure that the examples cover various scenarios and use cases for the new node.
