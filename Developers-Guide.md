@@ -1,4 +1,4 @@
-# Developer Guide for Integrating New Nodes
+# Building New Nodes
 
 Welcome to the development guide for integrating new nodes into the system. This document provides a step-by-step process for developers to add new functionalities, ensuring a smooth integration with the existing infrastructure. If you aren't yet familiar, check out the [Graph Lifecycle](https://github.com/ZaneH/heybilly-v2/wiki/Graph-Lifecycle#execution-diagram) for a high-level overview of the system.
 
