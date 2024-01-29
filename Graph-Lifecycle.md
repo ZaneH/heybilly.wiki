@@ -56,6 +56,7 @@ Every incoming request triggers a streamlined and intuitive process, designed fo
 
 4. **Dynamic Update**:
     - During execution, the system checks for any need to enhance the graph based on AI-generated insights (`graph_processor.add_personality()`). If `has_stale_text` is true, the graph is updated in an attempt to add personality and connect data from separate nodes.
+    - `node_uuid` is set on nodes that wish to be re-synthesized. Conventionally, it will rephrase whatever is in `node.data['text']`.
 
 5. **Completion**:
     - The workflow continues processing nodes until there are no more output nodes, at which point the process gracefully concludes.
