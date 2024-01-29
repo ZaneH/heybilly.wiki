@@ -25,7 +25,7 @@ graph TD
     style A fill:#2c4c3b,stroke:#333,stroke-width:2px
     A["Create workflow graph with GraphBuilder"] -->|Pass workflow| B("GraphProcessor")
     B -- Run --> C{"GraphValidator"}
-    C -->|Retry 3 times| A
+    C -->|Retry up to 3 times| A
     C -->|Validation Passes| D["root_node.process()"]
     D --> E["output_nodes.execute()"]
     E --> J["Execute node"]
