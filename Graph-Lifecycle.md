@@ -43,7 +43,7 @@ graph TD
 
 ## Execution Overview
 
-Every incoming request triggers a streamlined and intuitive process, designed for efficiency and adaptability. Here's a simplified overview of the steps involved:
+This flow ensures a dynamic, robust, and intelligent handling of requests, with the flexibility to adapt and respond effectively in real-time with minimal LLM requests.
 
 1. **Initialization**:
     - The journey of each request begins with the construction of a workflow graph by the `GraphBuilder`.
@@ -61,5 +61,3 @@ Every incoming request triggers a streamlined and intuitive process, designed fo
 5. **Completion**:
     - The workflow continues processing nodes until there are no more output nodes, at which point the process gracefully concludes.
     - When `GraphProcessor.active_branches` reaches 0, the workflow is officially completed.
-
-This flow ensures a dynamic, robust, and intelligent handling of requests, with the flexibility to adapt and respond effectively in real-time with minimal API requests.
